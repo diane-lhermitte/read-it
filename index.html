@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Read it</title>
+
+  <link rel="stylesheet" href="./css/style.css">
+
+</head>
+
+<body>
+
+  <div class="banner">
+    <div class="container">
+      <h1>READ IT</h1>
+      <h2>Bienvenue sur Read it, le site qui va vous donner (à nouveau) envie de lire</h2>
+      <a href="login.html" class="btn-blue">Commencer</a>
+    </div>
+  </div>
+
+<div class="card">
+
+  <a href="la_tresse.html">
+    <img src="images/La tresse.jpg" alt="La tresse">
+  </a>
+
+  <div class="card-text">
+    <h3>La tresse</h3>
+
+    <a href="la_tresse.html" class="btn-blue">Avis sur le livre</a>
+  </div>
+
+</div>
+
+<div class="card">
+
+  <a href="jamais_plus.html">
+    <img src="images/Jamais plus.jpg" alt="Jamais plus">
+  </a>
+
+  <div class="card-text">
+    <h3>Jamais plus</h3>
+
+    <a href="jamais_plus.html" class="btn-blue">Avis sur le livre</a>
+  </div>
+
+</div>
+<script>
+  function displayUser() {
+    var user = localStorage.getItem("connectedUser");
+
+    if(user) {
+      var message = document.createElement("p");
+      message.innerText = "Bien connecté en tant que " + user;
+      message.style.textAlign = "center";
+      message.style.fontWeight = "bold";
+      message.id = "user-message";
+
+      document.body.prepend(message);
+    }
+  }
+
+  displayUser();
+</script>
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Mon formulaire</title>
+</head>
+<body>
+  
+  <div data-tf-live="01KMQHGJJ9RM2J502Y68C7DRNZ"></div>
+  <script src="https://embed.typeform.com/next/embed.js"></script>
+
+<div class="card text-center">
+      <a href="mailto:dianelhermitte@gmail.com" class="btn btn-primary">
+        Me contacter
+      </a>
+
+      <a href="https://www.linkedin.com/feed/?trk=guest_homepage-basic_nav-header-signin" class="btn btn-secondary">
+        Voir mon LinkedIn
+      </a>
+    </div>
+
+</body>
+</html>
+<button onclick="logout()" class="btn-blue">Se déconnecter</button>
+
+<script>
+function logout() {
+  localStorage.removeItem("connectedUser");
+
+  // Supprime le message sans recharger
+  var msg = document.getElementById("user-message");
+  if(msg) {
+    msg.remove();
+  }
+
+  alert("Déconnecté !");
+}
+</script>
+
+</body>

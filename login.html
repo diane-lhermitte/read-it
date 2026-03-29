@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Connexion</title>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <div class="book-page">
+
+    <h1>Connexion</h1>
+
+    <input type="text" id="username" placeholder="Identifiant"><br><br>
+    <input type="password" id="password" placeholder="Mot de passe"><br><br>
+
+    <button onclick="login()" class="btn-blue">Se connecter</button>
+
+  </div>
+
+  <script>
+  function login() {
+    var user = document.getElementById("username").value;
+    var pass = document.getElementById("password").value;
+
+    var savedUser = localStorage.getItem("username");
+    var savedPass = localStorage.getItem("password");
+
+    if(user === savedUser && pass === savedPass) {
+      localStorage.setItem("connectedUser", user);
+      window.location.href = "index.html";
+    } else {
+      alert("Identifiants incorrects");
+    }
+  }
+</script>
+<p>Pas de compte ? <a href="register.html">S'inscrire</a></p>
+
+</body>
+</html>
